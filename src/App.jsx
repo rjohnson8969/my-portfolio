@@ -19,8 +19,8 @@ function Home() {
   const headerY = useTransform(scrollYProgress, [0, 1], [0, -200]);
   const headerOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
   
-  const projectsY = useTransform(scrollYProgress, [0.3, 1], [100, -100]);
-  const projectsOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0, 1]);
+  const projectsY = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  // const projectsOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0, 1]);
 
   const scrollToProjects = () => {
     projectsRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -108,8 +108,7 @@ function Home() {
       {/* Projects section with parallax */}
       <motion.section
         style={{
-          y: projectsY,
-          opacity: projectsOpacity
+          y: projectsY
         }}
       >
         <motion.h2 
