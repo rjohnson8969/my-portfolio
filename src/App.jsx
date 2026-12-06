@@ -19,8 +19,10 @@ function Home() {
   const headerY = useTransform(scrollYProgress, [0, 1], [0, -200]);
   const headerOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
   
-  const projectsY = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  // const projectsOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0, 1]);
+  const projectsY = useTransform(scrollYProgress, [0.3, 1], [100, -100]);
+  //const projectsOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0, 1]);
+  const projectsOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+
 
   const scrollToProjects = () => {
     projectsRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -108,7 +110,8 @@ function Home() {
       {/* Projects section with parallax */}
       <motion.section
         style={{
-          y: projectsY
+          y: projectsY,
+          opacity: projectsOpacity
         }}
       >
         <motion.h2 
@@ -116,12 +119,13 @@ function Home() {
           animate={{ y: 0, opacity: 1 }} 
           transition={{ duration: 0.5, delay: 1 }}
         >
-          Featured
+          Projects
         </motion.h2>
         <motion.div 
           className="projects-grid"
           initial="hidden" 
-          animate="visible" 
+          animate="visible"
+          viewport={{ once: true, amount: 0.15 }}
           variants={{
             visible: { transition: { staggerChildren: 0.2 } }
           }}
@@ -134,7 +138,7 @@ function Home() {
                 visible: { opacity: 1, y: 0 }
               }}
               className="project-item"
-              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.1 } }}
             >
               <div className="project-image">
                 <img src={project.image} alt={project.title} />
